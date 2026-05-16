@@ -1,0 +1,10 @@
+<main class="shell">
+  <app-header></app-header>
+
+  <div class="status-row" *ngIf="state.isLoggedIn()">
+    <p class="notice" *ngIf="state.notice()">{{ state.notice() }}</p>
+    <p class="error" *ngIf="state.error()">{{ state.error() }}</p>
+  </div>
+
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,39 @@
+<section class="tool-grid">
+  <form class="panel" (ngSubmit)="state.analyzeJob()">
+    <h2>Job Match</h2>
+    <div class="two-col">
+      <label>Job title <input name="jobTitle" [(ngModel)]="state.jobForm.jobTitle"></label>
+      <label>Location <input name="location" [(ngModel)]="state.jobForm.location"></label>
+    </div>
+    <label>Keywords <input name="keywords" [(ngModel)]="state.jobForm.keywords"></label>
+    <label>Job description <textarea name="jobDescription" rows="8" [(ngModel)]="state.jobForm.jobDescription"></textarea></label>
+    <div class="actions">
+      <button class="primary" type="submit">Analyze Match</button>
+      <button type="button" (click)="state.fetchJobs('linkedin')">Fetch LinkedIn</button>
+      <button type="button" (click)="state.fetchJobs('naukri')">Fetch Naukri</button>
+      <button type="button" (click)="state.getTailoring()">Recommend</button>
+    </div>
+  </form>
+  <div class="panel list-panel">
+    <h2>Listings</h2>
+    <article class="match-card" *ngFor="let job of state.jobListings()">
+      <strong>{{ job.title }}</strong>
+      <span>{{ job.company }} / {{ job.location }}</span>
+      <button type="button" (click)="state.useListing(job)">Use</button>
+    </article>
+    <article class="match-card" *ngIf="state.tailoring()">
+      <strong>{{ state.tailoring()?.jobTitle }}</strong>
+      <span>{{ state.tailoring()?.matchScore }}% fit</span>
+      <p>{{ state.tailoring()?.recommendations }}</p>
+      <small>Missing: {{ state.tailoring()?.missingSkills?.join(', ') }}</small>
+    </article>
+    <h2>Matches</h2>
+    <article class="match-card" *ngFor="let match of state.jobMatches()">
+      <strong>{{ match.jobTitle }}</strong>
+      <span>{{ match.matchScore }}% match</span>
+      <p>{{ match.recommendations }}</p>
+      <small>Missing: {{ match.missingSkills || 'None listed' }}</small>
+      <button type="button" (click)="state.bookmarkMatch(match)">{{ match.bookmarked ? 'Unbookmark' : 'Bookmark' }}</button>
+    </article>
+  </div>
+</section>

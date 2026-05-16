@@ -1,0 +1,43 @@
+<section class="tool-grid">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>AI Writing Tools</h2>
+      <span *ngIf="state.quota()">Quota {{ state.quota()?.remainingQuota }}/{{ state.quota()?.monthlyLimit }}</span>
+    </div>
+    <label>Target role <input [(ngModel)]="state.aiForm.targetRole" name="targetRole"></label>
+    <div class="two-col">
+      <label>Company <input [(ngModel)]="state.aiForm.companyName" name="companyName"></label>
+      <label>Translate to <input [(ngModel)]="state.aiForm.targetLanguage" name="targetLanguage"></label>
+    </div>
+    <label>Current skills <input [(ngModel)]="state.aiForm.currentSkills" name="currentSkills"></label>
+    <label>Instructions <textarea [(ngModel)]="state.aiForm.instructions" name="instructions" rows="4"></textarea></label>
+    <label>Job description <textarea [(ngModel)]="state.aiForm.jobDescription" name="aiJobDescription" rows="6"></textarea></label>
+    <div class="actions">
+      <button class="primary" type="button" (click)="state.generateSummary()">Generate Summary</button>
+      <button type="button" (click)="state.generateBullets()">Bullets</button>
+      <button type="button" (click)="state.generateCoverLetter()">Cover Letter</button>
+      <button type="button" (click)="state.improveSelectedSection()">Improve Section</button>
+      <button type="button" (click)="state.checkAts()">Check ATS</button>
+      <button type="button" (click)="state.suggestSkills()">Skills</button>
+      <button type="button" (click)="state.tailorResume()">Tailor</button>
+      <button type="button" (click)="state.translateResume()">Translate</button>
+    </div>
+  </div>
+
+  <div class="panel result">
+    <h2>Results</h2>
+    <pre *ngIf="state.aiResult()">{{ state.aiResult()?.aiResponse }}</pre>
+    <div *ngIf="state.atsReport()" class="ats">
+      <strong>{{ state.atsReport()?.atsScore }}%</strong>
+      <p>Matched: {{ state.atsReport()?.matchedKeywords?.join(', ') }}</p>
+      <p>Missing: {{ state.atsReport()?.missingKeywords?.join(', ') }}</p>
+      <ul><li *ngFor="let item of state.atsReport()?.recommendations">{{ item }}</li></ul>
+    </div>
+    <p *ngIf="!state.aiResult() && !state.atsReport()" class="muted">Run an AI action to see the response here.</p>
+    <h3>History</h3>
+    <article class="mini-row" *ngFor="let item of state.aiHistory()">
+      <strong>{{ item.requestType }}</strong>
+      <span>{{ item.status }} / {{ item.tokensUsed || 0 }} tokens</span>
+    </article>
+  </div>
+</section>

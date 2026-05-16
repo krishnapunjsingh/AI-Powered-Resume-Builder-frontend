@@ -1,0 +1,124 @@
+<section class="account-page">
+  <section class="home-hero panel">
+    <div class="avatar">{{ state.accountInitials() }}</div>
+    <div>
+      <p class="eyebrow">Home Dashboard</p>
+      <h1>Welcome back, {{ state.userName() || 'there' }}.</h1>
+      <p>Track resumes, templates, AI quota, exports, and notifications from one place.</p>
+      <div class="profile-badges">
+        <span>{{ state.role() || 'USER' }}</span>
+        <span>{{ state.profile()?.subscriptionPlan || 'FREE' }}</span>
+        <span class="ok">{{ state.unreadCount() }} unread</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="account-metrics">
+    <article class="metric-card"><strong>{{ state.resumes().length }}</strong><span>Resumes</span></article>
+    <article class="metric-card"><strong>{{ state.templates().length }}</strong><span>Templates</span></article>
+    <article class="metric-card"><strong>{{ state.quota()?.remainingQuota || 0 }}</strong><span>AI quota left</span></article>
+    <article class="metric-card"><strong>{{ state.exports().length }}</strong><span>Exports</span></article>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="panel dashboard-card focus-card">
+      <div class="panel-head">
+        <div>
+          <p class="card-kicker">Current Focus</p>
+          <h2>{{ state.selectedResume()?.title || 'No resume selected' }}</h2>
+        </div>
+        <span>{{ state.selectedResume()?.status || 'DRAFT' }}</span>
+      </div>
+      <p class="muted">{{ state.selectedResume()?.summary || 'Create or select a resume to start tracking progress here.' }}</p>
+      <div class="progress-list">
+        <div>
+          <span>Sections</span>
+          <strong>{{ state.sections().length }}</strong>
+        </div>
+        <div>
+          <span>Published</span>
+          <strong>{{ state.selectedResume()?.isPublic ? 'Yes' : 'No' }}</strong>
+        </div>
+        <div>
+          <span>Last updated</span>
+          <strong>{{ state.selectedResume()?.updatedAt ? (state.selectedResume()?.updatedAt | date:'mediumDate') : 'Not yet' }}</strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel dashboard-card">
+      <div class="panel-head">
+        <div>
+          <p class="card-kicker">AI Usage</p>
+          <h2>Monthly Quota</h2>
+        </div>
+        <strong class="accent-number">{{ state.quota()?.remainingQuota || 0 }}</strong>
+      </div>
+      <div class="quota-bar"><span [style.width.%]="state.quotaPercent()"></span></div>
+      <p class="muted">{{ state.quota()?.requestsUsed || 0 }} of {{ state.quota()?.monthlyLimit || 0 }} requests used this month.</p>
+    </article>
+
+    <article class="panel dashboard-card">
+      <div class="panel-head">
+        <div>
+          <p class="card-kicker">Recent Resumes</p>
+          <h2>Your Workspace</h2>
+        </div>
+        <span>{{ state.resumes().length }} total</span>
+      </div>
+      <article class="dashboard-row" *ngFor="let resume of state.resumes().slice(0, 3)">
+        <div>
+          <strong>{{ resume.title }}</strong>
+          <span>{{ resume.status }} / {{ resume.isPublic ? 'Public' : 'Private' }}</span>
+        </div>
+        <small>{{ resume.updatedAt | date:'shortDate' }}</small>
+      </article>
+      <p class="muted" *ngIf="!state.resumes().length">No resumes yet.</p>
+    </article>
+
+    <article class="panel dashboard-card">
+      <div class="panel-head">
+        <div>
+          <p class="card-kicker">Exports</p>
+          <h2>Latest Files</h2>
+        </div>
+        <span>{{ state.completedExportCount() }} ready</span>
+      </div>
+      <article class="dashboard-row" *ngFor="let item of state.exports().slice(0, 3)">
+        <div>
+          <strong>{{ item.format }} export</strong>
+          <span>{{ item.status }}</span>
+        </div>
+        <small>{{ item.requestedAt | date:'shortDate' }}</small>
+      </article>
+      <p class="muted" *ngIf="!state.exports().length">No exports created yet.</p>
+    </article>
+
+    <article class="panel dashboard-card">
+      <div class="panel-head">
+        <div>
+          <p class="card-kicker">Notifications</p>
+          <h2>Inbox</h2>
+        </div>
+        <span>{{ state.unreadCount() }} unread</span>
+      </div>
+      <article class="dashboard-row" *ngFor="let notification of state.notificationItems().slice(0, 3)">
+        <div>
+          <strong>{{ notification.title }}</strong>
+          <span>{{ notification.message }}</span>
+        </div>
+      </article>
+      <p class="muted" *ngIf="!state.notificationItems().length">You are all caught up.</p>
+    </article>
+
+    <article class="panel dashboard-card next-card">
+      <p class="card-kicker">Recommended Next Steps</p>
+      <h2>Keep the resume moving</h2>
+      <ul>
+        <li>Complete at least 4 resume sections before exporting.</li>
+        <li>Run an ATS check after adding a job description.</li>
+        <li>Use a template before creating the final PDF.</li>
+      </ul>
+    </article>
+  </section>
+</section>

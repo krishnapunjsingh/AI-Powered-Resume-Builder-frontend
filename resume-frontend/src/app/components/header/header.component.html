@@ -1,0 +1,31 @@
+<header class="topbar" *ngIf="state.isLoggedIn()">
+  <div class="brand-block">
+    <span class="brand-mark" aria-hidden="true">R</span>
+    <div>
+      <strong>ResumeAI</strong>
+      <span>{{ state.userName() }}</span>
+    </div>
+  </div>
+
+  <nav class="nav-tabs" aria-label="Workspace">
+    <button routerLink="/dashboard" routerLinkActive="active">Home</button>
+    <button routerLink="/builder" routerLinkActive="active">Builder</button>
+    <button routerLink="/ai" routerLinkActive="active">AI</button>
+    <button routerLink="/jobs" routerLinkActive="active">Jobs</button>
+    <button routerLink="/templates" routerLinkActive="active">Templates</button>
+    <button routerLink="/exports" routerLinkActive="active">Exports</button>
+    <button routerLink="/account" routerLinkActive="active">Account</button>
+    <button *ngIf="state.isAdmin()" routerLink="/admin" routerLinkActive="active">Admin</button>
+  </nav>
+
+  <div class="topbar-actions">
+    <button class="ghost theme-toggle inline" type="button" (click)="state.toggleTheme()" [class.dark]="state.theme() === 'dark'" [attr.aria-label]="state.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+      <span aria-hidden="true" class="theme-track">
+        <span class="theme-symbol sun">L</span>
+        <span class="theme-symbol moon">D</span>
+        <span class="theme-knob"></span>
+      </span>
+    </button>
+    <button class="ghost" type="button" (click)="state.logout()" routerLink="/auth">Logout</button>
+  </div>
+</header>

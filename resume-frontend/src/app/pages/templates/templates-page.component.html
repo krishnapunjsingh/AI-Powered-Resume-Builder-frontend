@@ -1,0 +1,43 @@
+<section class="templates-page">
+  <div class="templates-hero panel">
+    <div>
+      <p class="eyebrow">Resume Templates</p>
+      <h1>Choose a format for your next export.</h1>
+      <p>{{ state.templates().length }} active templates / {{ state.freeTemplateCount() }} free / {{ state.premiumTemplateCount() }} premium</p>
+    </div>
+    <div class="template-actions">
+      <button class="primary" type="button" (click)="state.loadTemplates()">All</button>
+      <button type="button" (click)="state.loadTemplatesByFilter('free')">Free</button>
+      <button type="button" (click)="state.loadTemplatesByFilter('premium')">Premium</button>
+      <button type="button" (click)="state.loadTemplatesByFilter('popular')">Popular</button>
+    </div>
+  </div>
+
+  <div class="template-grid">
+    <article class="template-card" *ngFor="let template of state.templates()" [class.selected]="state.selectedTemplate()?.templateId === template.templateId">
+      <div class="template-thumb" [attr.data-category]="template.category">
+        <div class="template-paper"><span></span><strong></strong><i></i><i></i><i></i></div>
+      </div>
+      <div class="template-body">
+        <div class="template-title">
+          <h2>{{ template.name }}</h2>
+          <span>{{ template.isPremium ? 'Premium' : 'Free' }}</span>
+        </div>
+        <p>{{ template.description }}</p>
+        <small>{{ template.category }} / Used {{ template.usageCount || 0 }} times</small>
+        <div class="actions">
+          <button class="primary" type="button" (click)="useForExport(template)">
+            {{ state.selectedTemplate()?.templateId === template.templateId ? 'Selected - Export' : 'Use for Export' }}
+          </button>
+          <button type="button" (click)="state.loadTemplatesByFilter(template.isPremium ? 'premium' : 'free')">{{ template.isPremium ? 'More Premium' : 'More Free' }}</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty-templates panel" *ngIf="!state.templates().length">
+    <h2>No templates found</h2>
+    <p class="muted">The template service is active, but this filter did not return any rows.</p>
+    <button class="primary" type="button" (click)="state.loadTemplates()">Reload all templates</button>
+  </div>
+</section>

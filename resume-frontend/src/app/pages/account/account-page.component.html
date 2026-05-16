@@ -1,0 +1,71 @@
+<section class="account-page">
+  <section class="account-hero panel">
+    <div class="avatar">{{ state.accountInitials() }}</div>
+    <div>
+      <p class="eyebrow">Account Workspace</p>
+      <h1>{{ state.profile()?.fullName || state.userName() }}</h1>
+      <p>{{ state.profile()?.email }}</p>
+      <div class="profile-badges">
+        <span>{{ state.profile()?.role || state.role() }}</span>
+        <span>{{ state.profile()?.provider || 'LOCAL' }}</span>
+        <span [class.ok]="state.profile()?.isActive">{{ state.profile()?.isActive ? 'Active' : 'Inactive' }}</span>
+        <span>{{ state.profile()?.subscriptionPlan || state.profileForm.subscriptionPlan }}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="account-metrics">
+    <article class="metric-card"><strong>{{ state.resumes().length }}</strong><span>Total resumes</span></article>
+    <article class="metric-card"><strong>{{ state.activeResumeCount() }}</strong><span>Completed</span></article>
+    <article class="metric-card"><strong>{{ state.publicResumeCount() }}</strong><span>Published</span></article>
+    <article class="metric-card"><strong>{{ state.completedExportCount() }}</strong><span>Ready exports</span></article>
+  </section>
+
+  <section class="account-grid">
+    <form class="panel account-card" (ngSubmit)="state.saveProfile()">
+      <div class="panel-head"><div><p class="card-kicker">Identity</p><h2>Profile Details</h2></div><button class="primary" type="submit">Save</button></div>
+      <div class="two-col">
+        <label>Full name <input name="profileName" [(ngModel)]="state.profileForm.fullName"></label>
+        <label>Phone <input name="profilePhone" [(ngModel)]="state.profileForm.phone"></label>
+      </div>
+      <div class="readonly-grid">
+        <div><span>Email</span><strong>{{ state.profile()?.email || 'Not loaded' }}</strong></div>
+        <div><span>User ID</span><strong>#{{ state.profile()?.userId || state.userId() }}</strong></div>
+      </div>
+    </form>
+
+    <div class="panel account-card">
+      <div class="panel-head"><div><p class="card-kicker">Usage</p><h2>Plan and AI Quota</h2></div><button type="button" (click)="state.saveSubscription()">Update</button></div>
+      <label>Subscription
+        <select name="subscriptionPlan" [(ngModel)]="state.profileForm.subscriptionPlan">
+          <option value="FREE">Free</option>
+          <option value="PREMIUM">Premium</option>
+        </select>
+      </label>
+      <div class="quota-panel" *ngIf="state.quota() as q">
+        <div><strong>{{ q.remainingQuota }}</strong><span>AI requests remaining</span></div>
+        <div class="quota-bar"><span [style.width.%]="state.quotaPercent()"></span></div>
+        <p class="muted">{{ q.requestsUsed }} of {{ q.monthlyLimit }} requests used / {{ q.tokensUsedThisMonth }} tokens this month</p>
+      </div>
+    </div>
+
+    <div class="panel account-card">
+      <div class="panel-head"><div><p class="card-kicker">Protection</p><h2>Security</h2></div><button type="button" class="primary" (click)="state.savePassword()">Change</button></div>
+      <div class="two-col">
+        <label>Current password <input name="currentPassword" type="password" [(ngModel)]="state.profileForm.currentPassword"></label>
+        <label>New password <input name="newPassword" type="password" [(ngModel)]="state.profileForm.newPassword"></label>
+      </div>
+      <p class="muted">Password changes are sent through the auth service and apply immediately after confirmation.</p>
+    </div>
+
+    <div class="panel account-card list-panel">
+      <div class="panel-head"><div><p class="card-kicker">Updates</p><h2>Notifications</h2></div><button type="button" (click)="state.markAllNotificationsRead()">Mark read</button></div>
+      <div class="notification-summary"><strong>{{ state.unreadCount() }}</strong><span>unread notifications</span></div>
+      <article class="notification-row" *ngFor="let notification of state.notificationItems()" [class.unread]="!notification.isRead">
+        <div><strong>{{ notification.title }}</strong><span>{{ notification.createdAt | date:'medium' }}</span></div>
+        <p>{{ notification.message }}</p>
+      </article>
+      <p class="muted" *ngIf="!state.notificationItems().length">No notifications yet.</p>
+    </div>
+  </section>
+</section>

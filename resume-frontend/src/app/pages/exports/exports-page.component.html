@@ -1,0 +1,39 @@
+<section class="tool-grid">
+  <form class="panel" (ngSubmit)="state.submitExport()">
+    <h2>PDF Viewer / Download</h2>
+    <div class="selected-template-banner" *ngIf="state.selectedTemplate() as template">
+      <span>Selected template</span>
+      <strong>{{ template.name }}</strong>
+      <small>{{ template.category }} / {{ template.isPremium ? 'Premium' : 'Free' }}</small>
+    </div>
+    <label>
+      Format
+      <select name="format" [(ngModel)]="state.exportForm.format">
+        <option value="PDF">PDF</option>
+        <option value="DOCX">DOCX</option>
+        <option value="JSON">JSON</option>
+      </select>
+    </label>
+    <label>
+      Template
+      <select name="templateId" [(ngModel)]="state.exportForm.templateId">
+        <option [ngValue]="0">Default</option>
+        <option *ngFor="let template of state.templates()" [ngValue]="template.templateId">{{ template.name }}</option>
+      </select>
+    </label>
+    <button class="primary" type="submit">Create Export</button>
+  </form>
+  <div class="panel result">
+    <h2>Export Status</h2>
+    <pre *ngIf="state.exportResult()">{{ state.exportResult() | json }}</pre>
+    <p *ngIf="!state.exportResult()" class="muted">Export responses will appear here.</p>
+    <article class="mini-row" *ngFor="let item of state.exports()">
+      <strong>{{ item.format }} / {{ item.status }}</strong>
+      <span>{{ item.jobId }}</span>
+      <div class="actions">
+        <button type="button" (click)="state.refreshExport(item.jobId)">Refresh</button>
+        <button type="button" (click)="state.downloadExport(item.jobId)">Download</button>
+      </div>
+    </article>
+  </div>
+</section>

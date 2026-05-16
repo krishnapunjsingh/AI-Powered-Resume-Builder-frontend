@@ -1,0 +1,67 @@
+<section class="workspace">
+  <aside class="sidebar">
+    <div class="side-title">
+      <h2>Resumes</h2>
+      <button type="button" (click)="state.newResume()">New</button>
+    </div>
+    <button class="resume-item" type="button" *ngFor="let resume of state.resumes()" [class.active]="state.selectedResume()?.id === resume.id" (click)="state.selectResume(resume)">
+      <span>{{ resume.title }}</span>
+      <small>{{ resume.status }} {{ resume.isPublic ? '/ Public' : '' }}</small>
+    </button>
+  </aside>
+
+  <section class="editor">
+    <form class="panel compact" (ngSubmit)="state.saveResume()">
+      <div class="panel-head">
+        <h2>Resume Details</h2>
+        <button class="primary" type="submit">Save</button>
+      </div>
+      <label>Title <input name="title" [(ngModel)]="state.resumeForm.title" required></label>
+      <label>Summary <textarea name="summary" rows="4" [(ngModel)]="state.resumeForm.summary"></textarea></label>
+      <label>
+        Status
+        <select name="status" [(ngModel)]="state.resumeForm.status">
+          <option value="DRAFT">Draft</option>
+          <option value="COMPLETE">Complete</option>
+        </select>
+      </label>
+      <div class="actions" *ngIf="state.selectedResume() as resume">
+        <button type="button" (click)="state.duplicateResume(resume)">Duplicate</button>
+        <button type="button" (click)="state.publishResume(resume)">{{ resume.isPublic ? 'Unpublish' : 'Publish' }}</button>
+        <button type="button" class="danger" (click)="state.deleteResume(resume)">Delete</button>
+      </div>
+    </form>
+
+    <form class="panel compact" (ngSubmit)="state.saveSection()">
+      <div class="panel-head">
+        <h2>{{ state.sectionForm.id ? 'Edit Section' : 'Add Section' }}</h2>
+        <button class="primary" type="submit">Save Section</button>
+      </div>
+      <div class="two-col">
+        <label>Name <input name="sectionName" [(ngModel)]="state.sectionForm.sectionName" required></label>
+        <label>Order <input name="displayOrder" type="number" min="0" [(ngModel)]="state.sectionForm.displayOrder" required></label>
+      </div>
+      <label>Content <textarea name="content" rows="6" [(ngModel)]="state.sectionForm.content" required></textarea></label>
+      <button type="button" class="ghost" (click)="state.resetSectionForm()">Clear Section</button>
+    </form>
+  </section>
+
+  <section class="preview panel">
+    <div class="panel-head">
+      <h2>Live Preview</h2>
+      <span>{{ state.sections().length }} sections</span>
+    </div>
+    <article class="resume-preview">
+      <h1>{{ state.resumeForm.title }}</h1>
+      <p class="summary">{{ state.resumeForm.summary }}</p>
+      <section *ngFor="let section of state.sections()">
+        <div>
+          <h3>{{ section.sectionName }}</h3>
+          <button type="button" (click)="state.editSection(section)">Edit</button>
+          <button type="button" class="danger subtle" (click)="state.deleteSection(section)">Remove</button>
+        </div>
+        <p>{{ section.content }}</p>
+      </section>
+    </article>
+  </section>
+</section>

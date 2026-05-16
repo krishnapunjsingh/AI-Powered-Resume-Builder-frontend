@@ -1,0 +1,7 @@
+<section class="template-grid" *ngIf="state.adminStats() as stats">
+  <article class="metric"><strong>{{ stats.totalUsers }}</strong><span>Total users</span></article>
+  <article class="metric"><strong>{{ stats.activeUsers }}</strong><span>Active users</span></article>
+  <article class="metric"><strong>{{ stats.suspendedUsers }}</strong><span>Suspended users</span></article>
+  <article class="metric"><strong>{{ stats.totalResumes }}</strong><span>Resumes</span></article>
+  <article class="metric"><strong>{{ stats.totalTemplates }}</strong><span>Templates</span></article>
+</section>
